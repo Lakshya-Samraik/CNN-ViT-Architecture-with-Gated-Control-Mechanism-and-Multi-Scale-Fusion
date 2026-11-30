@@ -1,27 +1,27 @@
-# Chest X-Ray Pneumonia Classification using a CNN-ViT Hybrid
+# CNN-ViT Architecture with Gated Control Mechanism and Multi-Scale Fusion
 
 [![Python](https://shields.io)](https://python.org)
 [![PyTorch](https://shields.io)](https://pytorch.org)
 [![License: MIT](https://shields.io)](LICENSE)
 
-A PyTorch implementation of a hybrid **Convolutional Neural Network + Vision Transformer (CNN-ViT)** architecture designed for automated binary classification of chest X-ray images (**Normal** vs. **Pneumonia**).
+A PyTorch implementation of a hybrid **Convolutional Neural Network + Vision Transformer (CNN-ViT)** pipeline for binary classification of chest X-ray images (**Normal** vs. **Pneumonia**).
 
-Rather than relying solely on local convolutions or pure image-patch transformers, this architecture uses a custom 5-block CNN backbone (`ConvNet`) to extract spatial feature maps first, and then passes those feature maps into a 12-layer Vision Transformer (`VisionTransformer`) to model global self-attention across the lung fields.
+This project combines hierarchical spatial feature extraction from a custom 5-block CNN backbone (`ConvNet`) with global self-attention modeling via a 12-layer Vision Transformer (`VisionTransformer`), benchmarking a fixed-learning-rate run against a longer adaptive-learning-rate schedule.
 
 ---
 
 ## 📌 Project Highlights
 
-- **Hybrid Architecture (`CNNViTHybrid`)**: Combines inductive bias and local texture extraction from a custom `ConvNet` with global context modeling from a `VisionTransformer`.
-- **Two-Strategy Training Benchmark**: Compares a fast, fixed-learning-rate run (`10 epochs`, `LR = 0.002`) against a longer, adaptive-learning-rate run (`20 epochs`, `LR = 0.0015` with `ReduceLROnPlateau`).
-- **Comprehensive Evaluation Suite**: Automatically generates **16 diagnostic visualizations** covering training convergence, confusion matrices, ROC/PR curves, threshold tuning, and summary metrics.
+- **Hybrid CNN–ViT Architecture (`CNNViTHybrid`)**: Extracts multi-stage local spatial representations through a 5-block convolutional backbone before projecting feature maps into patch tokens for global self-attention.
+- **Two-Strategy Training Benchmark**: Compares a fast, fixed-learning-rate baseline (`10 epochs`, `LR = 0.002`) against a longer, adaptive-learning-rate schedule (`20 epochs`, `LR = 0.0015` with `ReduceLROnPlateau`).
+- **Automated Evaluation Suite**: Generates **16 diagnostic visualizations** in `Outputs/` covering training curves, confusion matrices, ROC/PR curves, threshold tuning, class distribution, and summary metrics.
 - **Unit Tested & Reproducible**: Includes model tests in `tests/test_models.py` and deterministic seed initialization (`seed = 42`) across PyTorch, NumPy, Python `random`, cuDNN, and DataLoader workers.
 
 ---
 
 ## 🧠 Model Architecture
 
-The model processes `64×64` RGB chest X-ray images through two stages:
+The `CNNViTHybrid` model processes `64×64` RGB chest X-ray images in two sequential stages:
 
 ```text
 Input Image [B, 3, 64, 64]
@@ -106,6 +106,7 @@ All training curves and test-set evaluation charts are stored in the `Outputs/` 
 ## 📂 Repository Structure
 
 ```text
+CNN-ViT-Architecture-with-Gated-Control-Mechanism-and-Multi-Scale-Fusion/
 ├── Outputs/                                                  # Saved training & evaluation visualizations
 │   ├── Short_Run_LR_0.002_accuracy.png
 │   ├── Short_Run_LR_0.002_loss.png
@@ -137,9 +138,10 @@ All training curves and test-set evaluation charts are stored in the `Outputs/` 
 
 ## 🚀 Getting Started
 
-### 1. Install Dependencies
-Install all required packages from `requirements.txt`:
+### 1. Clone the Repository & Install Dependencies
 ```bash
+git clone https://github.com
+cd CNN-ViT-Architecture-with-Gated-Control-Mechanism-and-Multi-Scale-Fusion
 pip install -r requirements.txt
 ```
 
